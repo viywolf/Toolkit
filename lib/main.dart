@@ -14,8 +14,6 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-  int countdown = 5;
-  final timer = Timer(const Duration(seconds: 2), () => print("Timer finised"));
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -25,12 +23,24 @@ class _MyAppState extends State<MyApp> {
           title: const Text('Toolkit')
         ),
 
-        body: Center(
-          child: Text(
-            'Blah',
-          )
-          
-        )
+        body: GridView.count(
+          crossAxisCount: 4,
+          mainAxisSpacing: 5,
+          children: [
+            TextButton(
+              onPressed: (){
+                print("pressed");
+              }, 
+              child: Icon(Icons.add_alarm, size: 100),
+            ),
+            TextButton(
+              onPressed: (){
+                print("pressed");
+              }, 
+              child: Icon(Icons.add_alarm, size: 100),
+            )
+          ],
+        ),
       )
     );
   }
