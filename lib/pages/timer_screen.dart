@@ -8,27 +8,34 @@ class TimerScreen extends StatelessWidget {
       home: Scaffold(
         appBar: AppBar(
           backgroundColor: Colors.blueAccent,
-          title: const Text('Timer')
+          title: const Text('Timer'),
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back),
+            onPressed: (){
+              Navigator.pop(context);
+            }
+          )
         ),
 
-        body: GridView.count(
-          crossAxisCount: 4,
-          mainAxisSpacing: 5,
-          children: [
-            TextButton(
-              onPressed: (){
-                Navigator.push(context, MaterialPageRoute(builder: (context) => HomeScreen()));
-              }, 
-              child: Icon(Icons.add_alarm, size: 100),
-            ),
-            TextButton(
-              onPressed: (){
-                print("pressed");
-              }, 
-              child: Icon(Icons.add_alarm, size: 100),
-            )
-          ],
-        ),
+        body: Center(
+          child: Column(
+            children: [
+              Text("This is the timer page"),
+              Row(
+                children: [
+                  TextButton(
+                    child: const Text("Start"),
+                    onPressed: () => {},
+                  ),
+                  TextButton(
+                    child: const Text("Pause"),
+                    onPressed: () => {},
+                  )
+                ]
+              )
+            ],
+          )
+        )
       )
     );
   }
