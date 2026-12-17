@@ -1,7 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:toolkit/pages/home_screen.dart';
 
-class TimerScreen extends StatelessWidget {
+class TimerScreen extends StatefulWidget {
+  @override
+  State<TimerScreen> createState() => _TimerScreenState();
+}
+
+class _TimerScreenState extends State<TimerScreen> {
+
+  var random_text = "Timer page";
+
+  void update_text(){
+    setState(() {
+      random_text += " time";
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -20,12 +34,12 @@ class TimerScreen extends StatelessWidget {
         body: Center(
           child: Column(
             children: [
-              Text("This is the timer page"),
+              Text(random_text),
               Row(
                 children: [
                   TextButton(
+                    onPressed: update_text,
                     child: const Text("Start"),
-                    onPressed: () => {},
                   ),
                   TextButton(
                     child: const Text("Pause"),
