@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:toolkit/pages/home_screen.dart';
 
@@ -10,10 +12,19 @@ class _TimerScreenState extends State<TimerScreen> {
 
   var random_text = "Timer page";
 
-  void update_text(){
+  late Timer timer;
+  late int timerStartTime;
+
+  void updateText(){
     setState(() {
-      random_text += " time";
+      double timePassed = (DateTime.now().millisecondsSinceEpoch - timerStartTime) / 1000.0;
+      random_text = timePassed.toString();
     });
+  }
+
+  void startTimer(){
+    timerStartTime = DateTime.now().millisecondsSinceEpoch;
+    timer = Timer(const Duration(seconds: 3), updateText);
   }
 
   @override
@@ -38,12 +49,12 @@ class _TimerScreenState extends State<TimerScreen> {
               Row(
                 children: [
                   TextButton(
-                    onPressed: update_text,
+                    onPressed: startTimer,
                     child: const Text("Start"),
                   ),
                   TextButton(
                     child: const Text("Pause"),
-                    onPressed: () => {},
+                    onPressed: updateText,
                   )
                 ]
               )
