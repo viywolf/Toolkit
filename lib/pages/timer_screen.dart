@@ -10,21 +10,34 @@ class TimerScreen extends StatefulWidget {
 
 class _TimerScreenState extends State<TimerScreen> {
 
-  var random_text = "Timer page";
+  var timeDisplayed = "0.00";
 
   late Timer timer;
   late int timerStartTime;
 
+  String getTimePassed(){
+    double timePassed = (DateTime.now().millisecondsSinceEpoch - timerStartTime) / 1000.0;
+    return timePassed.toString();
+  }
+
   void updateText(){
     setState(() {
-      double timePassed = (DateTime.now().millisecondsSinceEpoch - timerStartTime) / 1000.0;
-      random_text = timePassed.toString();
+      timeDisplayed = getTimePassed();
     });
+    print("update text");
   }
 
   void startTimer(){
     timerStartTime = DateTime.now().millisecondsSinceEpoch;
-    timer = Timer(const Duration(seconds: 3), updateText);
+  }
+
+  @override
+  void initState() {
+    timer = Timer.periodic(const Duration(milliseconds: 1), 
+    (timer) => setState(() {
+      timeDisplayed = getTimePassed();
+    }));
+    super.initState();
   }
 
   @override
@@ -45,7 +58,12 @@ class _TimerScreenState extends State<TimerScreen> {
         body: Center(
           child: Column(
             children: [
-              Text(random_text),
+              Text(
+                timeDisplayed,
+                style: TextStyle(
+                  fontSize: 40,
+                )
+              ),
               Row(
                 children: [
                   TextButton(
@@ -53,8 +71,8 @@ class _TimerScreenState extends State<TimerScreen> {
                     child: const Text("Start"),
                   ),
                   TextButton(
-                    child: const Text("Pause"),
                     onPressed: updateText,
+                    child: const Text("Pause"),
                   )
                 ]
               )
