@@ -10,6 +10,10 @@ class TimerScreen extends StatefulWidget {
 
 class _TimerScreenState extends State<TimerScreen> {
 
+  var textStyle = TextStyle(
+
+  );
+
   var timeDisplayed = "0.00";
   var isTimerRunning = false;
   var isTimerReset = true;
@@ -78,27 +82,79 @@ class _TimerScreenState extends State<TimerScreen> {
         body: Center(
           child: Column(
             children: [
-              Text(
-                timeDisplayed,
-                style: TextStyle(
-                  fontSize: 40,
-                )
+              Padding(
+                padding: const EdgeInsets.all(80.0),
+                child: Text(
+                  timeDisplayed,
+                  style: TextStyle(
+                    fontSize: 80,
+                  )
+                ),
               ),
-              Row(
-                children: [
-                  TextButton(
-                    onPressed: startTimer,
-                    child: const Text("Start"),
-                  ),
-                  TextButton(
-                    onPressed: pauseTimer,
-                    child: const Text("Pause"),
-                  ),
-                  TextButton(
-                    onPressed: resetTimer,
-                    child: const Text("Reset"),
-                  ),
-                ]
+              SizedBox(
+                width: 500.0,
+                child: Row(
+                  spacing: 10,
+                  children: [
+                    Expanded(
+                      child: TextButton(
+                        onPressed: startTimer,
+                        style: ButtonStyle(
+                          backgroundColor: WidgetStateColor.fromMap(
+                            <WidgetStatesConstraint, Color>{
+                              WidgetState.any: Color.fromARGB(53, 147, 178, 207),
+                            }
+                          ),
+                        ),
+                        child: const Text(
+                          "Start",
+                          style: TextStyle(
+                            fontSize: 24,
+                            color: Color.fromARGB(255, 14, 16, 119),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: TextButton(
+                        onPressed: pauseTimer,
+                        style: ButtonStyle(
+                          backgroundColor: WidgetStateColor.fromMap(
+                            <WidgetStatesConstraint, Color>{
+                              WidgetState.any: Color.fromARGB(53, 147, 178, 207),
+                            }
+                          ),
+                        ),
+                        child: const Text(
+                          "Pause",
+                          style: TextStyle(
+                            fontSize: 24,
+                            color: Color.fromARGB(255, 14, 16, 119),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: TextButton(
+                        onPressed: resetTimer,
+                        style: ButtonStyle(
+                          backgroundColor: WidgetStateColor.fromMap(
+                            <WidgetStatesConstraint, Color>{
+                              WidgetState.any: Color.fromARGB(53, 147, 178, 207),
+                            }
+                          ),
+                        ),
+                        child: const Text(
+                          "Reset",
+                          style: TextStyle(
+                            fontSize: 24,
+                            color: Color.fromARGB(255, 14, 16, 119),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ]
+                ),
               )
             ],
           )

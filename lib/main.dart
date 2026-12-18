@@ -13,6 +13,19 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      title: "Toolkit",
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+        textButtonTheme: TextButtonThemeData(
+          style: ButtonStyle(
+            shadowColor: WidgetStateColor.fromMap(
+              <WidgetStatesConstraint, Color>{
+                WidgetState.any: Color.fromARGB(255, 14, 16, 119),
+              }
+            )
+          )
+        )
+      ),
       home: HomeScreen(),
     );
   }
