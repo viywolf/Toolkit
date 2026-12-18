@@ -11,6 +11,7 @@ class TimerScreen extends StatefulWidget {
 class _TimerScreenState extends State<TimerScreen> {
 
   var timeDisplayed = "0.00";
+  var isTimerRunning = false;
 
   late Timer timer;
   late int timerStartTime;
@@ -20,22 +21,24 @@ class _TimerScreenState extends State<TimerScreen> {
     return timePassed.toString();
   }
 
-  void updateText(){
-    setState(() {
-      timeDisplayed = getTimePassed();
-    });
-    print("update text");
-  }
-
   void startTimer(){
     timerStartTime = DateTime.now().millisecondsSinceEpoch;
+    isTimerRunning = true;
+  }
+
+  void pauseTimer(){
+    isTimerRunning = false;
+    print("[ause]");
   }
 
   @override
   void initState() {
     timer = Timer.periodic(const Duration(milliseconds: 1), 
     (timer) => setState(() {
-      timeDisplayed = getTimePassed();
+      if (isTimerRunning == true){
+        print("Timer is running");
+        timeDisplayed = getTimePassed();
+      }
     }));
     super.initState();
   }
@@ -71,7 +74,7 @@ class _TimerScreenState extends State<TimerScreen> {
                     child: const Text("Start"),
                   ),
                   TextButton(
-                    onPressed: updateText,
+                    onPressed: pauseTimer,
                     child: const Text("Pause"),
                   )
                 ]
