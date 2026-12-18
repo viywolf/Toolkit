@@ -15,20 +15,34 @@ class _TimerScreenState extends State<TimerScreen> {
 
   late Timer timer;
   late int timerStartTime;
+  var savedTime = 0;
 
   String getTimePassed(){
-    double timePassed = (DateTime.now().millisecondsSinceEpoch - timerStartTime) / 1000.0;
-    return timePassed.toString();
+    double timePassed = (DateTime.now().millisecondsSinceEpoch - timerStartTime - savedTime) / 1000.0;
+    return timePassed.toStringAsFixed(2);
   }
 
   void startTimer(){
-    timerStartTime = DateTime.now().millisecondsSinceEpoch;
+    if (savedTime == 0){
+      timerStartTime = DateTime.now().millisecondsSinceEpoch;
+    }
     isTimerRunning = true;
   }
 
   void pauseTimer(){
     isTimerRunning = false;
-    print("[ause]");
+    if (savedTime == 0){
+      savedTime = DateTime.now().millisecondsSinceEpoch - timerStartTime;
+    }
+    else{
+      savedTime = DateTime.now().millisecondsSinceEpoch - savedTime - timerStartTime;
+    }
+  }
+
+  void resetTimer(){
+    timerStartTime = DateTime.now().millisecondsSinceEpoch;
+    savedTime = 0;
+    timeDisplayed = "0.00";
   }
 
   @override
@@ -36,7 +50,6 @@ class _TimerScreenState extends State<TimerScreen> {
     timer = Timer.periodic(const Duration(milliseconds: 1), 
     (timer) => setState(() {
       if (isTimerRunning == true){
-        print("Timer is running");
         timeDisplayed = getTimePassed();
       }
     }));
@@ -76,7 +89,11 @@ class _TimerScreenState extends State<TimerScreen> {
                   TextButton(
                     onPressed: pauseTimer,
                     child: const Text("Pause"),
-                  )
+                  ),
+                  TextButton(
+                    onPressed: resetTimer,
+                    child: const Text("Reset"),
+                  ),
                 ]
               )
             ],
