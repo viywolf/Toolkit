@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:toolkit/pages/home_screen.dart';
 
 class TimerScreen extends StatefulWidget {
   @override

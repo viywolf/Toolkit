@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:toolkit/pages/timer_screen.dart';
+import 'package:toolkit/pages/notes_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   @override
@@ -19,13 +20,13 @@ class HomeScreen extends StatelessWidget {
               onPressed: (){
                 Navigator.push(context, MaterialPageRoute(builder: (context) => TimerScreen()));
               }, 
-              child: Icon(Icons.add_alarm, size: 100),
+              child: Icon(Icons.timer, size: 100),
             ),
             TextButton(
               onPressed: (){
-                print("pressed");
+                Navigator.push(context, MaterialPageRoute(builder: (context) => NotesScreen()));
               }, 
-              child: Icon(Icons.add_alarm, size: 100),
+              child: Icon(Icons.book, size: 100),
             )
           ],
         ),
