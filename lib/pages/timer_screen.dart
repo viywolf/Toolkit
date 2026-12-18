@@ -12,37 +12,41 @@ class _TimerScreenState extends State<TimerScreen> {
 
   var timeDisplayed = "0.00";
   var isTimerRunning = false;
+  var isTimerReset = true;
 
   late Timer timer;
   late int timerStartTime;
-  var savedTime = 0;
+  var totalTimeElapsed = 0;
+  var pauseTimeStart = 0;
+  var timeSpentPaused = 0;
 
   String getTimePassed(){
-    double timePassed = (DateTime.now().millisecondsSinceEpoch - timerStartTime - savedTime) / 1000.0;
+    double timePassed = (DateTime.now().millisecondsSinceEpoch - timerStartTime - timeSpentPaused) / 1000.0;
     return timePassed.toStringAsFixed(2);
   }
 
   void startTimer(){
-    if (savedTime == 0){
+    if (isTimerReset){
       timerStartTime = DateTime.now().millisecondsSinceEpoch;
+      isTimerReset = false;
+    }
+    else if (isTimerRunning == false){
+      timeSpentPaused += DateTime.now().millisecondsSinceEpoch - pauseTimeStart;
     }
     isTimerRunning = true;
   }
 
   void pauseTimer(){
     isTimerRunning = false;
-    if (savedTime == 0){
-      savedTime = DateTime.now().millisecondsSinceEpoch - timerStartTime;
-    }
-    else{
-      savedTime = DateTime.now().millisecondsSinceEpoch - savedTime - timerStartTime;
-    }
+    totalTimeElapsed = DateTime.now().millisecondsSinceEpoch - timerStartTime;
+    pauseTimeStart = DateTime.now().millisecondsSinceEpoch;
   }
 
   void resetTimer(){
     timerStartTime = DateTime.now().millisecondsSinceEpoch;
-    savedTime = 0;
+    timeSpentPaused = 0;
     timeDisplayed = "0.00";
+    isTimerReset = true;
   }
 
   @override
