@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:toolkit/pages/timer_screen.dart';
 import 'package:toolkit/pages/notes_screen.dart';
+import 'package:toolkit/pages/unit_screen.dart';
+import 'package:toolkit/pages/calc_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   @override
@@ -13,8 +15,7 @@ class HomeScreen extends StatelessWidget {
         ),
 
         body: GridView.count(
-          crossAxisCount: 4,
-          mainAxisSpacing: 5,
+          crossAxisCount: 2,
           children: [
             TextButton(
               onPressed: (){
@@ -27,7 +28,19 @@ class HomeScreen extends StatelessWidget {
                 Navigator.push(context, MaterialPageRoute(builder: (context) => NotesScreen()));
               }, 
               child: Icon(Icons.book, size: 100),
-            )
+            ),
+            TextButton(
+              onPressed: (){
+                Navigator.push(context, MaterialPageRoute(builder: (context) => UnitScreen()));
+              }, 
+              child: Icon(Icons.money, size: 100),
+            ),
+            TextButton(
+              onPressed: (){
+                Navigator.push(context, MaterialPageRoute(builder: (context) => CalcScreen()));
+              }, 
+              child: Icon(Icons.calculate, size: 100),
+            ),
           ],
         ),
       )

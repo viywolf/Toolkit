@@ -22,7 +22,15 @@ class NotesScreen extends StatelessWidget {
             children: [
               TextField(
 
-              )
+              ),
+              Container(
+                child: Text(
+                  "Text",
+                  style: TextStyle(
+                    fontSize: 24,
+                  ),
+                ),
+              ),
             ],
           ),
         ),
