@@ -1,11 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-class UnitScreen extends StatelessWidget {
+class UnitScreen extends StatefulWidget {
 
-  var units_availiable = [
-    "A", "B", "C",
+  @override
+  State<UnitScreen> createState() => _UnitScreenState();
+}
+
+class _UnitScreenState extends State<UnitScreen> {
+  final unitsAvailiable = [
+    "millimetres", 
+    "centimetres", 
+    "metres",
   ];
+
+  String dropDownValue1 = "metres";
+
+  String dropDownValue2 = "metres";
 
   void updateCalculation(var changedList){
 
@@ -40,41 +51,67 @@ class UnitScreen extends StatelessWidget {
                   fontSize: 18,
                 ),
               ),
-              Row(
-                children: [
-                  DropdownButton(
-                    items: units_availiable.map((String items){
-                      return DropdownMenuItem(value: units_availiable, child: Text(items));
-                    }).toList(),
-                    onChanged: updateCalculation),
-                  DropdownButton(
-                    items: units_availiable.map((String items){
-                      return DropdownMenuItem(value: units_availiable, child: Text(items));
-                    }).toList(),
-                    onChanged: updateCalculation)
-                ],
+              SizedBox(
+                height: 200,
               ),
               Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
-                  SizedBox(
-                    width: 200,
-                    child: TextField(
-                      decoration: InputDecoration(labelText: "0.00"),
-                      keyboardType: TextInputType.number,
-                      inputFormatters: [
-                        FilteringTextInputFormatter.digitsOnly
-                      ],
-                    ),
+                  Column(
+                    children: [
+                      SizedBox(
+                        width: 200,
+                        child: DropdownButton(
+                          value: dropDownValue1,
+                          items: unitsAvailiable.map((String item){
+                            return DropdownMenuItem(value: item, child: Text(item));
+                          }).toList(),
+                          onChanged: (String? newValue) {
+                            setState(() {
+                              dropDownValue1 = newValue!;
+                            });
+                          }
+                        ),
+                      ),
+                      SizedBox(
+                        width: 200,
+                        child: TextField(
+                          decoration: InputDecoration(labelText: "Value 1"),
+                          keyboardType: TextInputType.number,
+                          inputFormatters: [
+                            FilteringTextInputFormatter.digitsOnly
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
-                  SizedBox(
-                    width: 200,
-                    child: TextField(
-                      decoration: InputDecoration(labelText: "0.00"),
-                      keyboardType: TextInputType.number,
-                      inputFormatters: [
-                        FilteringTextInputFormatter.digitsOnly
-                      ],
-                    ),
+                  Column(
+                    children: [
+                      SizedBox(
+                        width: 200,
+                        child: DropdownButton(
+                          value: dropDownValue2,
+                          items: unitsAvailiable.map((String item){
+                            return DropdownMenuItem(value: item, child: Text(item));
+                          }).toList(),
+                          onChanged: (String? newValue) {
+                            setState(() {
+                              dropDownValue2 = newValue!;
+                            });
+                          }
+                        ),
+                      ),
+                      SizedBox(
+                        width: 200,
+                        child: TextField(
+                          decoration: InputDecoration(labelText: "Value 2"),
+                          keyboardType: TextInputType.number,
+                          inputFormatters: [
+                            FilteringTextInputFormatter.digitsOnly
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
