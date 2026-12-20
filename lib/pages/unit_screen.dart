@@ -20,15 +20,74 @@ class _UnitScreenState extends State<UnitScreen> {
   var textEditController1 = TextEditingController();
   var textEditController2 = TextEditingController();
 
+  double getConvertedValue(String thisType, String thatType, double thisVal){
+    switch (thatType){
+      case "millimetres":{
+        switch (thisType){
+          case "millimetres":{
+            return thisVal;
+          }
+          case "centimetres":{
+            return thisVal / 10;
+          }
+          case "metres":{
+            return thisVal / 1000;
+          }
+        }
+        break;
+      }
+      case "centimetres":{
+        switch (thisType){
+          case "millimetres":{
+            return thisVal * 10;
+          }
+          case "centimetres":{
+            return thisVal;
+          }
+          case "metres":{
+            return thisVal / 100;
+          }
+        }
+        break;
+      }
+      case "metres":{
+        switch (thisType){
+          case "millimetres":{
+            return thisVal * 1000;
+          }
+          case "centimetres":{
+            return thisVal * 100;
+          }
+          case "metres":{
+            return thisVal;
+          }
+        }
+        break;
+      }
+    }
+
+  return -1;
+  }
+
   void updateCalculation(var newValue, int buttonNo){
     switch (buttonNo){
       case 1:{
-        // Do calculato
-        textEditController2.text = "1248";
+        double thisOptionVal = double.parse(newValue);
+        String otherOptionType = dropDownValue2;
+        String thisOptionType = dropDownValue1;
+
+        double newOtherVal = getConvertedValue(thisOptionType, otherOptionType, thisOptionVal);
+        print(newOtherVal);
+        textEditController2.text = newOtherVal.toString();
+
         break;
       }
       case 2:{
         textEditController1.text = "19084";
+        double otherOptionVal = double.parse(textEditController1.text);
+        double thisOptionVal = double.parse(newValue);
+        String otherOptionType = dropDownValue1;
+        String thisOptionType = dropDownValue2;
         break;
       }
     }
@@ -81,7 +140,7 @@ class _UnitScreenState extends State<UnitScreen> {
                           onChanged: (String? newValue) {
                             setState(() {
                               dropDownValue1 = newValue!;
-                              updateCalculation(newValue, 1);
+                              updateCalculation(double.parse(textEditController1.text), 1);
                             });
                           }
                         ),
@@ -116,7 +175,7 @@ class _UnitScreenState extends State<UnitScreen> {
                           onChanged: (String? newValue) {
                             setState(() {
                               dropDownValue2 = newValue!;
-                              updateCalculation(newValue, 2);
+                              updateCalculation(double.parse(textEditController2.text), 2);
                             });
                           }
                         ),
