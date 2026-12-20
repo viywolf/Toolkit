@@ -15,11 +15,23 @@ class _UnitScreenState extends State<UnitScreen> {
   ];
 
   String dropDownValue1 = "metres";
-
   String dropDownValue2 = "metres";
 
-  void updateCalculation(var changedList){
+  var textEditController1 = TextEditingController();
+  var textEditController2 = TextEditingController();
 
+  void updateCalculation(var newValue, int buttonNo){
+    switch (buttonNo){
+      case 1:{
+        // Do calculato
+        textEditController2.text = "1248";
+        break;
+      }
+      case 2:{
+        textEditController1.text = "19084";
+        break;
+      }
+    }
   }
 
   @override
@@ -69,6 +81,7 @@ class _UnitScreenState extends State<UnitScreen> {
                           onChanged: (String? newValue) {
                             setState(() {
                               dropDownValue1 = newValue!;
+                              updateCalculation(newValue, 1);
                             });
                           }
                         ),
@@ -76,11 +89,17 @@ class _UnitScreenState extends State<UnitScreen> {
                       SizedBox(
                         width: 200,
                         child: TextField(
+                          controller: textEditController1,
                           decoration: InputDecoration(labelText: "Value 1"),
                           keyboardType: TextInputType.number,
                           inputFormatters: [
                             FilteringTextInputFormatter.digitsOnly
                           ],
+                          onChanged: (String newValue){
+                            setState(() {
+                              updateCalculation(newValue, 1);
+                            });
+                          },
                         ),
                       ),
                     ],
@@ -97,6 +116,7 @@ class _UnitScreenState extends State<UnitScreen> {
                           onChanged: (String? newValue) {
                             setState(() {
                               dropDownValue2 = newValue!;
+                              updateCalculation(newValue, 2);
                             });
                           }
                         ),
@@ -104,11 +124,17 @@ class _UnitScreenState extends State<UnitScreen> {
                       SizedBox(
                         width: 200,
                         child: TextField(
+                          controller: textEditController2,
                           decoration: InputDecoration(labelText: "Value 2"),
                           keyboardType: TextInputType.number,
                           inputFormatters: [
                             FilteringTextInputFormatter.digitsOnly
                           ],
+                          onChanged: (String newValue){
+                            setState(() {
+                              updateCalculation(newValue, 2);
+                            });
+                          },
                         ),
                       ),
                     ],
