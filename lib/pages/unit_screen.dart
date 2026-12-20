@@ -38,16 +38,23 @@ class _UnitScreenState extends State<UnitScreen> {
     }
     else{
       valToCompare = thatVal;
+      var tempVar = thatType;
+      thatType = thisType;
+      thisType = tempVar;
     }
+
+    double convertedValue = -1;
 
     switch (thatType){
       case "millimetres":{
         switch (thisType){
           case "centimetres":{
-            return valToCompare * 10;
+            convertedValue = valToCompare * 10;
+            break;
           }
           case "metres":{
-            return valToCompare * 1000;
+            convertedValue = valToCompare * 1000;
+            break;
           }
         }
         break;
@@ -55,10 +62,12 @@ class _UnitScreenState extends State<UnitScreen> {
       case "centimetres":{
         switch (thisType){
           case "millimetres":{
-            return valToCompare / 10;
+            convertedValue = valToCompare / 10;
+            break;
           }
           case "metres":{
-            return valToCompare * 100;
+            convertedValue = valToCompare * 100;
+            break;
           }
         }
         break;
@@ -66,17 +75,19 @@ class _UnitScreenState extends State<UnitScreen> {
       case "metres":{
         switch (thisType){
           case "millimetres":{
-            return valToCompare / 1000;
+            convertedValue = valToCompare / 1000;
+            break;
           }
           case "centimetres":{
-            return valToCompare / 100;
+            convertedValue = valToCompare / 100;
+            break;
           }
         }
         break;
       }
     }
 
-  return -1;
+  return ((convertedValue * 1000).roundToDouble() / 1000);
   }
 
   void updateCalculation(String newValue, int buttonNo, [bool changeOtherOptionBox = true]){
@@ -95,7 +106,6 @@ class _UnitScreenState extends State<UnitScreen> {
           late double newOtherVal;
 
           newOtherVal = getConvertedValue(thisOptionType, otherOptionType, otherOptionVal, thisOptionVal);
-          print(newOtherVal);
           textEditController2.text = newOtherVal.toString();
 
           break;
@@ -119,10 +129,8 @@ class _UnitScreenState extends State<UnitScreen> {
       }
     }
     else{
-      print("Change this one");
       switch (buttonNo){
         case 1:{
-          print("case 1");
           if (textEditController2.text == "0"){
             textEditController2.text = newValue;
           }
@@ -131,16 +139,15 @@ class _UnitScreenState extends State<UnitScreen> {
           String otherOptionType = dropDownValue2;
           String thisOptionType = dropDownValue1;
 
-          late double newOtherVal;
+          late double newThisVal;
 
-          newOtherVal = getConvertedValue(thisOptionType, otherOptionType, otherOptionVal, thisOptionVal, false);
+          newThisVal = getConvertedValue(thisOptionType, otherOptionType, otherOptionVal, thisOptionVal, false);
 
-          textEditController1.text = newOtherVal.toString();
+          textEditController1.text = newThisVal.toString();
 
           break;
         }
         case 2:{
-          print("case 2");
           if (textEditController1.text == "0"){
             textEditController1.text = newValue;
           }
@@ -149,10 +156,10 @@ class _UnitScreenState extends State<UnitScreen> {
           String otherOptionType = dropDownValue1;
           String thisOptionType = dropDownValue2;
 
-          late double newOtherVal;
+          late double newThisVal;
 
-          newOtherVal = getConvertedValue(thisOptionType, otherOptionType, otherOptionVal, thisOptionVal, false);
-          textEditController2.text = newOtherVal.toString();
+          newThisVal = getConvertedValue(thisOptionType, otherOptionType, otherOptionVal, thisOptionVal, false);
+          textEditController2.text = newThisVal.toString();
 
           break;
         }
@@ -218,9 +225,9 @@ class _UnitScreenState extends State<UnitScreen> {
                         child: TextField(
                           controller: textEditController1,
                           decoration: InputDecoration(labelText: "Value 1"),
-                          keyboardType: TextInputType.number,
+                          keyboardType: TextInputType.numberWithOptions(decimal: true),
                           inputFormatters: [
-                            FilteringTextInputFormatter.digitsOnly
+                            FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,3}'))
                           ],
                           onChanged: (String newValue){
                             setState(() {
@@ -253,9 +260,9 @@ class _UnitScreenState extends State<UnitScreen> {
                         child: TextField(
                           controller: textEditController2,
                           decoration: InputDecoration(labelText: "Value 2"),
-                          keyboardType: TextInputType.number,
+                          keyboardType: TextInputType.numberWithOptions(decimal: true),
                           inputFormatters: [
-                            FilteringTextInputFormatter.digitsOnly
+                            FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,3}'))
                           ],
                           onChanged: (String newValue){
                             setState(() {
