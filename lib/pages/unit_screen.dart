@@ -21,18 +21,33 @@ class _UnitScreenState extends State<UnitScreen> {
   var textEditController2 = TextEditingController(text: "0");
 
   // Returns the converted value of the other value box
-  double getConvertedValue(String thisType, String thatType, double thatVal, double thisVal){
+  double getConvertedValue(String thisType, String thatType, double thatVal, double thisVal, [bool changeOtherOption = true]){
+    
+    if (thisType == thatType){
+      if (changeOtherOption){
+        return thisVal;
+      }
+      else{
+        return thatVal;
+      }
+    }
+    
+    late double valToCompare;
+    if (changeOtherOption){
+      valToCompare = thisVal;
+    }
+    else{
+      valToCompare = thatVal;
+    }
+
     switch (thatType){
       case "millimetres":{
         switch (thisType){
-          case "millimetres":{
-            return thatVal;
-          }
           case "centimetres":{
-            return thatVal * 10;
+            return valToCompare * 10;
           }
           case "metres":{
-            return thatVal * 1000;
+            return valToCompare * 1000;
           }
         }
         break;
@@ -40,13 +55,10 @@ class _UnitScreenState extends State<UnitScreen> {
       case "centimetres":{
         switch (thisType){
           case "millimetres":{
-            return thatVal / 10;
-          }
-          case "centimetres":{
-            return thatVal;
+            return valToCompare / 10;
           }
           case "metres":{
-            return thatVal * 100;
+            return valToCompare * 100;
           }
         }
         break;
@@ -54,13 +66,10 @@ class _UnitScreenState extends State<UnitScreen> {
       case "metres":{
         switch (thisType){
           case "millimetres":{
-            return thatVal / 1000;
+            return valToCompare / 1000;
           }
           case "centimetres":{
-            return thatVal / 100;
-          }
-          case "metres":{
-            return thatVal;
+            return valToCompare / 100;
           }
         }
         break;
@@ -72,40 +81,84 @@ class _UnitScreenState extends State<UnitScreen> {
 
   void updateCalculation(String newValue, int buttonNo, [bool changeOtherOptionBox = true]){
     if (newValue == "") return;
-    if (changeOtherOptionBox == false){
-      if (buttonNo == 1){
-        buttonNo = 2;
-      }
-      else {
-        buttonNo = 1;
+    if (changeOtherOptionBox){
+      switch (buttonNo){
+        case 1:{
+          if (textEditController2.text == "0"){
+            textEditController2.text = newValue;
+          }
+          double otherOptionVal = double.parse(textEditController2.text);
+          double thisOptionVal = double.parse(newValue);
+          String otherOptionType = dropDownValue2;
+          String thisOptionType = dropDownValue1;
+
+          late double newOtherVal;
+
+          newOtherVal = getConvertedValue(thisOptionType, otherOptionType, otherOptionVal, thisOptionVal);
+          print(newOtherVal);
+          textEditController2.text = newOtherVal.toString();
+
+          break;
+        }
+        case 2:{
+          if (textEditController1.text == "0"){
+            textEditController1.text = newValue;
+          }
+          double otherOptionVal = double.parse(textEditController1.text);
+          double thisOptionVal = double.parse(newValue);
+          String otherOptionType = dropDownValue1;
+          String thisOptionType = dropDownValue2;
+
+          late double newOtherVal;
+
+          newOtherVal = getConvertedValue(thisOptionType, otherOptionType, otherOptionVal, thisOptionVal);
+          textEditController1.text = newOtherVal.toString();
+
+          break;
+        }
       }
     }
-    switch (buttonNo){
-      case 1:{
-        textEditController2.text = newValue;
-        double otherOptionVal = double.parse(textEditController2.text);
-        double thisOptionVal = double.parse(newValue);
-        String otherOptionType = dropDownValue2;
-        String thisOptionType = dropDownValue1;
+    else{
+      print("Change this one");
+      switch (buttonNo){
+        case 1:{
+          print("case 1");
+          if (textEditController2.text == "0"){
+            textEditController2.text = newValue;
+          }
+          double otherOptionVal = double.parse(textEditController2.text);
+          double thisOptionVal = double.parse(newValue);
+          String otherOptionType = dropDownValue2;
+          String thisOptionType = dropDownValue1;
 
-        double newOtherVal = getConvertedValue(thisOptionType, otherOptionType, otherOptionVal, thisOptionVal);
-        textEditController2.text = newOtherVal.toString();
+          late double newOtherVal;
 
-        break;
-      }
-      case 2:{
-        textEditController1.text = newValue;
-        double otherOptionVal = double.parse(textEditController1.text);
-        double thisOptionVal = double.parse(newValue);
-        String otherOptionType = dropDownValue1;
-        String thisOptionType = dropDownValue2;
+          newOtherVal = getConvertedValue(thisOptionType, otherOptionType, otherOptionVal, thisOptionVal, false);
 
-        double newOtherVal = getConvertedValue(thisOptionType, otherOptionType, otherOptionVal, thisOptionVal);
-        textEditController1.text = newOtherVal.toString();
+          textEditController1.text = newOtherVal.toString();
 
-        break;
+          break;
+        }
+        case 2:{
+          print("case 2");
+          if (textEditController1.text == "0"){
+            textEditController1.text = newValue;
+          }
+          double otherOptionVal = double.parse(textEditController1.text);
+          double thisOptionVal = double.parse(newValue);
+          String otherOptionType = dropDownValue1;
+          String thisOptionType = dropDownValue2;
+
+          late double newOtherVal;
+
+          newOtherVal = getConvertedValue(thisOptionType, otherOptionType, otherOptionVal, thisOptionVal, false);
+          textEditController2.text = newOtherVal.toString();
+
+          break;
+        }
       }
     }
+    
   }
 
   @override
