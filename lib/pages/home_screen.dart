@@ -19,7 +19,7 @@ class HomeScreen extends StatelessWidget {
         ),
 
         body: GridView.count(
-          crossAxisCount: 2,
+          crossAxisCount: 3,
           children: [
             TextButton(
               onPressed: (){

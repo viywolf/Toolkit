@@ -28,14 +28,24 @@ class _CalcScreenState extends State<CalcScreen> {
     isLatestInputOperator = false;
   }
 
+  // Deletes the last character of curCalculation
+  void deleteLastInput(){
+    if (curCalculation == ""){
+      return;
+    }
+    curCalculation = curCalculation.substring(0, curCalculation.length - 1);
+    showTextOnScreen(curCalculation);
+  }
+
   void addToCalculation(String symbol){
     // symbol is a operator, not a num or decimal point
     if(double.tryParse(symbol) == null && symbol != "."){
+      // Disallow a operator as the first input
       if(curCalculation == ""){
         return;
       }
       if(isLatestInputOperator){
-        curCalculation.replaceFirst(lastOperator, symbol);
+        
       }
       else{
         curCalculation += symbol;
@@ -76,7 +86,7 @@ class _CalcScreenState extends State<CalcScreen> {
         break;
       }
     }
-    print("${firstNum} ${operator} $secNum = ${ans}");
+    //print("${firstNum} ${operator} $secNum = ${ans}");
 
     return ans;
   }
@@ -145,15 +155,15 @@ class _CalcScreenState extends State<CalcScreen> {
       ){
         addToCalculation(key);
       }
-      if (
-        key == "Backspace" ||
-        key == "C"
-      ){
+      if (key == "C"){
         clearCalculation();
         showTextOnScreen("0");
       }
       if (key == "Enter"){
         doCalculation();
+      }
+      if (key == "Backspace"){
+        deleteLastInput();
       }
     }
 
