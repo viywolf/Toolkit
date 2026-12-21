@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 class CalcScreen extends StatefulWidget {
 
@@ -47,7 +48,6 @@ class _CalcScreenState extends State<CalcScreen> {
         curCalculation += symbol;
       }
     }
-    print(curCalculation);
     showTextOnScreen(curCalculation);
   }
 
@@ -76,7 +76,7 @@ class _CalcScreenState extends State<CalcScreen> {
     return ans;
   }
 
-  dynamic doCalculation(){
+  void doCalculation(){
     // Each symbol is a number (e.g, 123) or operator (e.g, +)
     late String prevSymbol;
     late String curSymbol;
@@ -92,7 +92,6 @@ class _CalcScreenState extends State<CalcScreen> {
       if (int.tryParse(curSymbol) != null){
         for(int j = i + 1; j < curCalculation.length; j++){
           if(int.tryParse(curCalculation[j]) != null || curCalculation == "."){
-            print(curCalculation[j]);
             curSymbol += curCalculation[j];
             charsToJump += 1;
           }
@@ -113,16 +112,55 @@ class _CalcScreenState extends State<CalcScreen> {
       i += charsToJump;
 
       // Do the calculation
-      print(curSymbol);
-      print(prevNum);
-      print(curNum);
-      print(curOperator);
       if(prevNum != double.maxFinite && curNum != double.maxFinite && curOperator != ""){
         double curResult = getAnswer(prevNum, curNum, curOperator);
         showTextOnScreen(curResult.toString());
       }
     }
     clearCalculation();
+  }
+
+  bool _onKey(KeyEvent event){
+    final key = event.logicalKey.keyLabel;
+
+    if (event is KeyDownEvent){
+      if (int.tryParse(key) != null){
+        addToCalculation(key);
+        return false;
+      }
+      if (
+        key == "/" ||
+        key == "*" ||
+        key == "-" ||
+        key == "+"
+      ){
+        addToCalculation(key);
+      }
+      if (
+        key == "Backspace" ||
+        key == "C"
+      ){
+        clearCalculation();
+        showTextOnScreen("0");
+      }
+      if (key == "Enter"){
+        doCalculation();
+      }
+    }
+
+    return false;
+  }
+
+  @override
+  void initState(){
+    super.initState();
+    ServicesBinding.instance.keyboard.addHandler(_onKey);
+  }
+
+  @override
+  void dispose(){
+    ServicesBinding.instance.keyboard.removeHandler(_onKey);
+    super.dispose();
   }
 
   final double buttonFontSize = 24;
