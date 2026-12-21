@@ -29,6 +29,9 @@ class _CalcScreenState extends State<CalcScreen> {
   void addToCalculation(String symbol){
     // symbol is a operator, not a num or decimal point
     if(double.tryParse(symbol) == null && symbol != "."){
+      if(curCalculation == ""){
+        return;
+      }
       if(isLatestInputOperator){
         curCalculation.replaceFirst(lastOperator, symbol);
       }
@@ -40,7 +43,9 @@ class _CalcScreenState extends State<CalcScreen> {
     }
     else{
       isLatestInputOperator = false;
-      curCalculation += symbol;
+      if((curCalculation == "" && symbol == "0") == false){
+        curCalculation += symbol;
+      }
     }
     print(curCalculation);
     showTextOnScreen(curCalculation);
@@ -106,7 +111,6 @@ class _CalcScreenState extends State<CalcScreen> {
       }
       prevSymbol = curSymbol;
       i += charsToJump;
-      //print(curSymbol);
 
       // Do the calculation
       print(curSymbol);
@@ -196,7 +200,7 @@ class _CalcScreenState extends State<CalcScreen> {
                     ),
                     TextButton(
                       onPressed: () async {
-                        addToCalculation("/");
+                        addToCalculation("*");
                       }, 
                       child: Text("×", style: TextStyle(fontSize: buttonFontSize))
                     ),
@@ -232,9 +236,10 @@ class _CalcScreenState extends State<CalcScreen> {
                     ),
                     TextButton(
                       onPressed: () async {
-                        addToCalculation(".");
+                        clearCalculation();
+                        showTextOnScreen("0");
                       }, 
-                      child: Text(".", style: TextStyle(fontSize: buttonFontSize))
+                      child: Text("C", style: TextStyle(fontSize: buttonFontSize))
                     ),
                     TextButton(
                       onPressed: () async {
