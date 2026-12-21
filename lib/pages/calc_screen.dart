@@ -8,8 +8,60 @@ class CalcScreen extends StatelessWidget {
     curCalculation += symbol;
   }
 
-  dynamic doCalculation(){
+  double getAnswer(double firstNum, double secNum, String operator){
+    late double ans;
 
+    switch (operator){
+      case "+":{
+        ans = firstNum + secNum;
+        break;
+      }
+      case "-":{
+        ans = firstNum - secNum;
+        break;
+      }
+      case "*":{
+        ans = firstNum * secNum;
+        break;
+      }
+      case "/":{
+        ans = firstNum / secNum;
+        break;
+      }
+    }
+
+    return ans;
+  }
+
+  dynamic doCalculation(){
+    // Each symbol is a number (e.g, 123) or operator (e.g, +)
+    late String prevSymbol;
+    late String curSymbol;
+
+    for(int i = 0; i < curCalculation.length; i++){
+      int charsToJump = 0;
+      curSymbol = curCalculation[i];
+      // If the current character is a number
+      if (int.tryParse(curSymbol) != null){
+        for(int j = i + 1; j < curCalculation.length; j++){
+          if(int.tryParse(curCalculation[j]) != null || curCalculation == "."){
+            curSymbol += curCalculation[j];
+            charsToJump += 1;
+          }
+          else{
+            break;
+          }
+        }
+      }
+      // Else if character is a operator
+      else{
+
+      }
+      prevSymbol = curSymbol;
+      i += charsToJump;
+      print(curSymbol);
+    }
+    curCalculation = "";
   }
 
   final double buttonFontSize = 24;
@@ -129,7 +181,7 @@ class CalcScreen extends StatelessWidget {
                     ),
                     TextButton(
                       onPressed: () async {
-                        addToCalculation("=");
+                        doCalculation();
                       }, 
                       child: Text("=", style: TextStyle(fontSize: buttonFontSize))
                     ),
