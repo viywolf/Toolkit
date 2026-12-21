@@ -45,7 +45,10 @@ class _CalcScreenState extends State<CalcScreen> {
     }
     else{
       isLatestInputOperator = false;
-      if((curCalculation == "" && symbol == "0") == false){
+      if(curCalculation == "0"){
+        curCalculation = symbol;
+      }
+      else{
         curCalculation += symbol;
       }
     }
@@ -73,6 +76,7 @@ class _CalcScreenState extends State<CalcScreen> {
         break;
       }
     }
+    print("${firstNum} ${operator} $secNum = ${ans}");
 
     return ans;
   }
@@ -115,6 +119,9 @@ class _CalcScreenState extends State<CalcScreen> {
       // Do the calculation
       if(prevNum != double.maxFinite && curNum != double.maxFinite && curOperator != ""){
         double curResult = getAnswer(prevNum, curNum, curOperator);
+        curNum = curResult;
+        prevNum = double.maxFinite;
+        curOperator = "";
         showTextOnScreen(curResult.toString());
       }
     }
