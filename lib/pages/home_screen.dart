@@ -11,6 +11,10 @@ class HomeScreen extends StatelessWidget {
       home: Scaffold(
         appBar: AppBar(
           backgroundColor: Colors.blueAccent,
+          titleTextStyle: TextStyle(
+            color: Colors.white,
+            fontSize: 24,
+            ),
           title: const Text('Toolkit')
         ),
 

@@ -22,6 +22,7 @@ class _CalcScreenState extends State<CalcScreen> {
     });
   }
 
+  // Clears the saved calculation, does not change visually
   void clearCalculation(){
     curCalculation = "";
     isLatestInputOperator = false;
@@ -120,6 +121,7 @@ class _CalcScreenState extends State<CalcScreen> {
     clearCalculation();
   }
 
+  // Handles key presses
   bool _onKey(KeyEvent event){
     final key = event.logicalKey.keyLabel;
 
@@ -163,7 +165,18 @@ class _CalcScreenState extends State<CalcScreen> {
     super.dispose();
   }
 
-  final double buttonFontSize = 24;
+  final TextStyle mainTextStyle = TextStyle(
+    fontSize: 24,
+    color: Color.fromARGB(255, 14, 16, 119),
+  );
+
+  final ButtonStyle mainButtonStyle = ButtonStyle(
+    backgroundColor: WidgetStateColor.fromMap(
+      <WidgetStatesConstraint, Color>{
+        WidgetState.any: Color.fromARGB(53, 147, 178, 207),
+      }
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -171,9 +184,13 @@ class _CalcScreenState extends State<CalcScreen> {
       home: Scaffold(
         appBar: AppBar(
           backgroundColor: Colors.blueAccent,
+          titleTextStyle: TextStyle(
+            color: Colors.white,
+            fontSize: 24,
+            ),
           title: const Text('Calculator'),
           leading: IconButton(
-            icon: const Icon(Icons.arrow_back),
+            icon: const Icon(Icons.arrow_back, color: Colors.white),
             onPressed: (){
               Navigator.pop(context);
             }
@@ -188,108 +205,125 @@ class _CalcScreenState extends State<CalcScreen> {
               children: [
                 Align(
                   alignment: Alignment.centerLeft,
-                  child: Text(textOnScreen, style: TextStyle(fontSize: 30)),
+                  child: Text(textOnScreen, style: TextStyle(fontSize: 48)),
                 ),
                 GridView.count(
                   crossAxisCount: 4,
                   shrinkWrap: true,
+                  // Calculator buttons
                   children: [
                     TextButton(
+                      style: mainButtonStyle,
                       onPressed: () async {
                         addToCalculation("7");
                       }, 
-                      child: Text("7", style: TextStyle(fontSize: buttonFontSize))
+                      child: Text("7", style: mainTextStyle)
                     ),
                     TextButton(
+                      style: mainButtonStyle,
                       onPressed: () async {
                         addToCalculation("8");
                       }, 
-                      child: Text("8", style: TextStyle(fontSize: buttonFontSize))
+                      child: Text("8", style: mainTextStyle)
                     ),
                     TextButton(
+                      style: mainButtonStyle,
                       onPressed: () async {
                         addToCalculation("9");
                       }, 
-                      child: Text("9", style: TextStyle(fontSize: buttonFontSize))
+                      child: Text("9", style: mainTextStyle)
                     ),
                     TextButton(
+                      style: mainButtonStyle,
                       onPressed: () async {
                         addToCalculation("/");
                       }, 
-                      child: Text("÷", style: TextStyle(fontSize: buttonFontSize))
+                      child: Text("÷", style: mainTextStyle)
                     ),
                     TextButton(
+                      style: mainButtonStyle,
                       onPressed: () async {
                         addToCalculation("4");
                       }, 
-                      child: Text("4", style: TextStyle(fontSize: buttonFontSize))
+                      child: Text("4", style: mainTextStyle)
                     ),
                     TextButton(
+                      style: mainButtonStyle,
                       onPressed: () async {
                         addToCalculation("5");
                       }, 
-                      child: Text("5", style: TextStyle(fontSize: buttonFontSize))
+                      child: Text("5", style: mainTextStyle)
                     ),
                     TextButton(
+                      style: mainButtonStyle,
                       onPressed: () async {
                         addToCalculation("6");
                       }, 
-                      child: Text("6", style: TextStyle(fontSize: buttonFontSize))
+                      child: Text("6", style: mainTextStyle)
                     ),
                     TextButton(
+                      style: mainButtonStyle,
                       onPressed: () async {
                         addToCalculation("*");
                       }, 
-                      child: Text("×", style: TextStyle(fontSize: buttonFontSize))
+                      child: Text("×", style: mainTextStyle)
                     ),
                     TextButton(
+                      style: mainButtonStyle,
                       onPressed: () async {
                         addToCalculation("1");
                       }, 
-                      child: Text("1", style: TextStyle(fontSize: buttonFontSize))
+                      child: Text("1", style: mainTextStyle)
                     ),
                     TextButton(
+                      style: mainButtonStyle,
                       onPressed: () async {
                         addToCalculation("2");
                       }, 
-                      child: Text("2", style: TextStyle(fontSize: buttonFontSize))
+                      child: Text("2", style: mainTextStyle)
                     ),
                     TextButton(
+                      style: mainButtonStyle,
                       onPressed: () async {
                         addToCalculation("3");
                       }, 
-                      child: Text("3", style: TextStyle(fontSize: buttonFontSize))
+                      child: Text("3", style: mainTextStyle)
                     ),
                     TextButton(
+                      style: mainButtonStyle,
                       onPressed: () async {
                         addToCalculation("-");
                       }, 
-                      child: Text("-", style: TextStyle(fontSize: buttonFontSize))
+                      child: Text("-", style: mainTextStyle)
                     ),
                     TextButton(
+                      style: mainButtonStyle,
                       onPressed: () async {
                         addToCalculation("0");
                       }, 
-                      child: Text("0", style: TextStyle(fontSize: buttonFontSize))
+                      child: Text("0", style: mainTextStyle)
                     ),
                     TextButton(
+                      style: mainButtonStyle,
                       onPressed: () async {
                         clearCalculation();
                         showTextOnScreen("0");
                       }, 
-                      child: Text("C", style: TextStyle(fontSize: buttonFontSize))
+                      child: Text("C", style: mainTextStyle)
                     ),
                     TextButton(
+                      style: mainButtonStyle,
                       onPressed: () async {
                         doCalculation();
                       }, 
-                      child: Text("=", style: TextStyle(fontSize: buttonFontSize))
+                      child: Text("=", style: mainTextStyle)
                     ),
                     TextButton(
+                      style: mainButtonStyle,
                       onPressed: () async {
                         addToCalculation("+");
                       }, 
-                      child: Text("+", style: TextStyle(fontSize: buttonFontSize))
+                      child: Text("+", style: mainTextStyle)
                     ),
                   ],
                 )

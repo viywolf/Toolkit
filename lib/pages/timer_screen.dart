@@ -8,11 +8,6 @@ class TimerScreen extends StatefulWidget {
 }
 
 class _TimerScreenState extends State<TimerScreen> {
-
-  var textStyle = TextStyle(
-
-  );
-
   var timeDisplayed = "0.00";
   var isTimerRunning = false;
   var isTimerReset = true;
@@ -75,9 +70,13 @@ class _TimerScreenState extends State<TimerScreen> {
       home: Scaffold(
         appBar: AppBar(
           backgroundColor: Colors.blueAccent,
+          titleTextStyle: TextStyle(
+            color: Colors.white,
+            fontSize: 24,
+            ),
           title: const Text('Timer'),
           leading: IconButton(
-            icon: const Icon(Icons.arrow_back),
+            icon: const Icon(Icons.arrow_back, color: Colors.white),
             onPressed: (){
               Navigator.pop(context);
             }

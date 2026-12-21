@@ -7,9 +7,13 @@ class NotesScreen extends StatelessWidget {
       home: Scaffold(
         appBar: AppBar(
           backgroundColor: Colors.blueAccent,
+          titleTextStyle: TextStyle(
+            color: Colors.white,
+            fontSize: 24,
+            ),
           title: const Text('Notes'),
           leading: IconButton(
-            icon: const Icon(Icons.arrow_back),
+            icon: const Icon(Icons.arrow_back, color: Colors.white),
             onPressed: (){
               Navigator.pop(context);
             }
@@ -20,6 +24,7 @@ class NotesScreen extends StatelessWidget {
           child: GridView.count(
             crossAxisCount: 3,
             children: [
+              Text("Page under construction"),
               TextField(
 
               ),
