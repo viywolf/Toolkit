@@ -1,11 +1,49 @@
 import 'package:flutter/material.dart';
 
-class CalcScreen extends StatelessWidget {
+class CalcScreen extends StatefulWidget {
 
+  @override
+  State<CalcScreen> createState() => _CalcScreenState();
+}
+
+class _CalcScreenState extends State<CalcScreen> {
   String curCalculation = "";
 
+  late String lastOperator;
+
+  bool isLatestInputOperator = false;
+
+  String textOnScreen = "0";
+
+  void showTextOnScreen(String whatToShow){
+    setState(() {
+      textOnScreen = whatToShow;
+    });
+  }
+
+  void clearCalculation(){
+    curCalculation = "";
+    isLatestInputOperator = false;
+  }
+
   void addToCalculation(String symbol){
-    curCalculation += symbol;
+    // symbol is a operator, not a num or decimal point
+    if(double.tryParse(symbol) == null && symbol != "."){
+      if(isLatestInputOperator){
+        curCalculation.replaceFirst(lastOperator, symbol);
+      }
+      else{
+        curCalculation += symbol;
+      }
+      isLatestInputOperator = true;
+      lastOperator = symbol;
+    }
+    else{
+      isLatestInputOperator = false;
+      curCalculation += symbol;
+    }
+    print(curCalculation);
+    showTextOnScreen(curCalculation);
   }
 
   double getAnswer(double firstNum, double secNum, String operator){
@@ -37,6 +75,10 @@ class CalcScreen extends StatelessWidget {
     // Each symbol is a number (e.g, 123) or operator (e.g, +)
     late String prevSymbol;
     late String curSymbol;
+    // I'm assuming that this won't be inputted
+    double prevNum = double.maxFinite;
+    double curNum = double.maxFinite;
+    String curOperator = "";
 
     for(int i = 0; i < curCalculation.length; i++){
       int charsToJump = 0;
@@ -45,6 +87,7 @@ class CalcScreen extends StatelessWidget {
       if (int.tryParse(curSymbol) != null){
         for(int j = i + 1; j < curCalculation.length; j++){
           if(int.tryParse(curCalculation[j]) != null || curCalculation == "."){
+            print(curCalculation[j]);
             curSymbol += curCalculation[j];
             charsToJump += 1;
           }
@@ -52,16 +95,30 @@ class CalcScreen extends StatelessWidget {
             break;
           }
         }
+        if(curNum != double.maxFinite){
+          prevNum = curNum;
+        }
+        curNum = double.parse(curSymbol);
       }
       // Else if character is a operator
       else{
-
+        curOperator = curSymbol;
       }
       prevSymbol = curSymbol;
       i += charsToJump;
+      //print(curSymbol);
+
+      // Do the calculation
       print(curSymbol);
+      print(prevNum);
+      print(curNum);
+      print(curOperator);
+      if(prevNum != double.maxFinite && curNum != double.maxFinite && curOperator != ""){
+        double curResult = getAnswer(prevNum, curNum, curOperator);
+        showTextOnScreen(curResult.toString());
+      }
     }
-    curCalculation = "";
+    clearCalculation();
   }
 
   final double buttonFontSize = 24;
@@ -89,7 +146,7 @@ class CalcScreen extends StatelessWidget {
               children: [
                 Align(
                   alignment: Alignment.centerLeft,
-                  child: Text("data", style: TextStyle(fontSize: 30)),
+                  child: Text(textOnScreen, style: TextStyle(fontSize: 30)),
                 ),
                 GridView.count(
                   crossAxisCount: 4,
